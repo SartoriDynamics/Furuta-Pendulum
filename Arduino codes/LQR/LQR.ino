@@ -39,10 +39,10 @@ const float thetaLQR = 20.0 * DEG2RAD;
 const float V_2_PWM = 21.25;
 
 // Control gains - LQR
-float K1 = -0.51;
-float K2 = 12;
-float K3 = -0.31;
-float K4 = 0.88;
+float K1 = -0.534;
+float K2 = 15.9;
+float K3 = -0.299;
+float K4 = 1.27;
 
 // Variables to store encoder readings, PWM output, and accumulated states
 float rod_position = -PI;    // Current angular position of the pendulum rod (incremental encoder counts)
@@ -52,6 +52,7 @@ float nidec_speed = 0;
 int NIDEC_count = 0;  // Raw encoder count for NIDEC motor in the current sample
 int ROD_count = 0;    // Raw encoder count for pendulum rod in the current sample
 float u = 0;
+float disturbance = 0;
 
 // Sampling time variables
 float Ts = 0.01, currentT = 0.0, previousT = 0.0;
@@ -75,14 +76,14 @@ void setup() {
   NIDEC_ENC.clearCount();
   ROD_ENC.clearCount();
 
-  previousT = millis();
+  previousT = millis()/1000.0;
   digitalWrite(INTERNAL_LED, LOW);
 }
 
 void loop() {
 
-  currentT = millis();  // Current time in ms
-  if ((currentT - previousT) / 1000.0 >= Ts) { // Run control loop every Ts seconds
+  currentT = millis()/1000.0;  // Current time in ms
+  if (currentT-previousT >= Ts) { // Run control loop every Ts seconds
     previousT = currentT;
 
     readEncoders();
@@ -91,11 +92,28 @@ void loop() {
     if (abs(nidec_position) < base_limit && abs(rod_position) < thetaLQR) {
       digitalWrite(BRAKE, HIGH);
       u = -(K1*nidec_position + K2*rod_position + K3*nidec_speed + K4*rod_speed);
+      if (currentT >= 20.0 && currentT < 21.0) disturbance = 1.0; // PULSE DISTURBANCE (comente if using step disturbance)
+      else disturbance = 0.0; // PULSE DISTURBANCE (comente if using step disturbance)
+      // if (currentT >= 20.0) disturbance = 1.0; // STEP DISTURBANCE (comente if using pulse disturbance)
       MOTORcmd(u * V_2_PWM);
     } else {
       MOTORcmd(0);
       digitalWrite(BRAKE, LOW);
     }
+
+    Serial.print(currentT, 2);
+    Serial.print(" ");
+    Serial.print(nidec_position, 5);
+    Serial.print(" ");
+    Serial.print(rod_position, 5);
+    Serial.print(" ");
+    Serial.print(nidec_speed, 5);
+    Serial.print(" ");
+    Serial.print(rod_speed, 5);
+    Serial.print(" ");
+    Serial.print(u, 5);
+    Serial.print(" ");
+    Serial.println(disturbance, 5);
 
   }
 
