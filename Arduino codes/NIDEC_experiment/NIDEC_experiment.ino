@@ -25,19 +25,10 @@ const float CNT_PER_RAD_NIDEC = 400 / (2.0 * PI);  // ≈ 63.66
 // Voltage-to-PWM conversion factor
 const float V_2_PWM = 21.25;
 
-// Control gains - LQR
-float K1 = -0.51;
-float K2 = 12;
-float K3 = -0.31;
-float K4 = 0.88;
-
 // Variables to store encoder readings, PWM output, and accumulated states
-float rod_position = -PI;    // Current angular position of the pendulum rod (incremental encoder counts)
-float rod_speed = 0;
 float nidec_position = 0;  // Current angular position of the NIDEC motor
 float nidec_speed = 0;
 int NIDEC_count = 0;  // Raw encoder count for NIDEC motor in the current sample
-int ROD_count = 0;    // Raw encoder count for pendulum rod in the current sample
 float step = 0;
 
 // Sampling time variables
@@ -49,11 +40,8 @@ void setup() {
 
   Serial.begin(115200);  // Start Serial Monitor for debugging
 
-  // Initialize motor and encoder
   NIDECsetup();
-
   nidec_position = -NIDEC_ENC.getCount()/CNT_PER_RAD_NIDEC;
-
   NIDEC_ENC.clearCount();
 
   previousT = millis()/1000.0;
