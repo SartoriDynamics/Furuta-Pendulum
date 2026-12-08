@@ -95,7 +95,7 @@ void loop() {
       if (currentT >= 20.0 && currentT < 21.0) disturbance = 1.0; // PULSE DISTURBANCE (comente if using step disturbance)
       else disturbance = 0.0; // PULSE DISTURBANCE (comente if using step disturbance)
       // if (currentT >= 20.0) disturbance = 1.0; // STEP DISTURBANCE (comente if using pulse disturbance)
-      MOTORcmd(u * V_2_PWM);
+      MOTORcmd((u + disturbance) * V_2_PWM);
     } else {
       MOTORcmd(0);
       digitalWrite(BRAKE, LOW);
