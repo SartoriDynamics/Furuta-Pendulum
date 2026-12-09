@@ -40,7 +40,7 @@ Copyright (c) 2024 GTI - UFMG
 ## 📂 Repository Structure
 
 - **Arduino IDE Configuration.txt** → Arduino IDE and ESP32 board setup notes.
-- **Furuta 3D printing files/** → STL files for printing the structural parts.
+- **3D printing files/** → STL files for printing the structural parts.
 - **Arduino codes/** → ESP32 firmware for stabilization and parameter experiments.
   - **LQR/**  
     - `LQR.ino` → LQR firmware for upright stabilization and serial output.
