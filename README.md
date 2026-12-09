@@ -1,6 +1,6 @@
 # Furuta Pendulum
 
-A low-cost, open-source Furuta pendulum platform for control research and education at UFMG.
+A low-cost, open-source Furuta pendulum platform developed for control research and education at UFMG.
 
 This project is released under the MIT License.  
 Copyright (c) 2024 GTI - UFMG
@@ -19,8 +19,8 @@ Copyright (c) 2024 GTI - UFMG
 ## 🛠️ Features
 
 - State-space modeling, upright linearization, and physical-parameter estimation.
-- LQR state-feedback stabilization without a Kalman filter.
-- Motor step-response and pendulum free-decay experiments.
+- LQR state-feedback stabilization.
+- Motor step-response and encoder friction characterization experiments.
 - Pulse and step disturbance tests with nonlinear Python simulations.
 - Real-time ESP32 control using PWM and two rotary encoders.
 - 3D-printable ABS structure with assembly and wiring documentation.
@@ -30,11 +30,10 @@ Copyright (c) 2024 GTI - UFMG
 ## ⚙️ How It Works
 
 1. The ESP32 runs the LQR control loop at 100 Hz (`Ts = 10 ms`) and reads both encoder positions.
-2. Angular velocities are calculated from encoder-count increments; no Kalman filter is used.
-3. The selected disturbance is added to the LQR command and sent to the motor driver through PWM.
-4. The pendulum rod is positioned upright by hand before the controller begins stabilizing it.
-5. Pulse and step disturbances can be selected in the firmware to evaluate disturbance rejection.
-6. The firmware streams measured states, control commands, and disturbance values through the serial interface.
+2. The selected disturbance is added to the LQR command and sent to the motor driver.
+3. The pendulum rod is positioned upright by hand before the controller begins stabilizing it.
+4. Pulse and step disturbances can be selected in the firmware to evaluate disturbance rejection.
+5. The firmware streams measured states, control commands, and disturbance values through the serial interface.
 
 ---
 
@@ -48,7 +47,7 @@ Copyright (c) 2024 GTI - UFMG
   - **NIDEC_experiment/**  
     - `NIDEC_experiment.ino` → Motor step-response experiment.
   - **B2_experiment/**  
-    - `B2_experiment.ino` → Pendulum free-decay experiment.
+  - `B2_experiment.ino` → Encoder friction characterization.
 - **Python codes/** → Notebooks and measurement files for modeling and analysis.
   - `LQR_Controller.ipynb` → LQR design and nonlinear disturbance simulations.
   - `NIDEC_experiment.ipynb` → Motor step-response parameter estimation.
